@@ -1,0 +1,1842 @@
+<! DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sexology</title>
+
+    <style>
+        :root {
+            --brand: #111;
+            --accent: #ffd54f;
+            --accent-dark: #f0c53c;
+            --primary: #4c96af;
+            --primary-dark: #38878e;
+            --danger: #F44336;
+            --bg: #ffffff;
+            --muted: #666;
+            --card: #fafafa;
+            --line: #eee;
+
+            --btn-blue: #1e88e5;
+            --btn-green: #43a047;
+            --btn-yellow: #fbc02d;
+            --btn-beige: #f2e1c2;
+            --btn-text-dark: #1e1e1e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: #111;
+        }
+
+        header {
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--line);
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            line-height: 1.25;
+        }
+
+        .sub {
+            Color: Var(--muted);
+            font-size: 14px;
+        }
+
+        .bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 18px 16px 60px;
+        }
+
+        section {
+            display: none;
+            background: var(--card);
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin: 14px 0;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        @media(min-width:860px) {
+            .grid.cols-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .note {
+            background: #FFF3CD;
+            border: 1px solid #FFE082;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .price {
+            background: #fff;
+            border: 1px dashed var(--accent);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .pill {
+            display: inline-block;
+            background: #111;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            letter-spacing: .3px;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--danger);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn:hover {
+            filter: brightness(.95);
+        }
+
+        texting,
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font: inherit;
+            background: #fff;
+        }
+
+        .inline {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 999px;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .chip.active {
+            border-color: #111;
+            box-shadow: 0 0 0 2px #1111;
+        }
+
+        .muted {
+            Color: Var(--muted);
+            font-size: 13px;
+        }
+
+        .hr {
+            height: 1px;
+            background: var(--line);
+            margin: 12px 0;
+        }
+
+        .section-footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn-next {
+            display: inline-block;
+            padding: 10px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: #1e88e5;
+            color: #fff;
+            Box-Shadow: 0 4px 10px RGBA (0, 0, 0, 0.12);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, 0.15s ease;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-1px);
+            Box-Shadow: 0 6px 14px RGBA(0, 0, 0, 0.18);
+            background: #1565c0;
+        }
+
+        .btn-next:active {
+            transform: translateY(0);
+            Box-Shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+        }
+
+        button {
+            border-radius: 12px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: left;
+            box-shadow: 1px 1px 0px #1e1e1e;
+            border: none;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 3px 3px 0px #1e1e1e;
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 1px 1px 0px #1e1e1e;
+        }
+
+        .btn-blue {
+            background: #8EC5D8 !important;
+            color: #fff;
+        }
+
+        .btn-green {
+            background: #88C99F !important;
+            color: #fff;
+        }
+
+        .btn-yellow {
+            background: #f5e8a3 !important;
+            color: #444;
+            font-weight: 700;
+        }
+
+        .btn-beige {
+            background: #E7D9C4 !important;
+            color: #444;
+            font-weight: 700;
+        }
+
+        .price-block {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .price-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .price-column {
+            flex: 1 1 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .tariff-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px 18px;
+            background: #ffffff;
+        }
+
+        .tariff-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .tariff-subtitle {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .tariff-courses {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .price-full {
+            font-size: 14px;
+            font-weight: 600;
+            color: #d60000;
+            margin-bottom: 4px;
+        }
+
+        .price-sale {
+            font-size: 18px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #ffe76a;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .benefits {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            background: #f7f7f7;
+            padding: 8px 10px;
+            border-radius: 8px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Call to a client from advertising — SEXOLOGY</h1>
+
+        <div class="bar">
+            <button class="btn-blue" onclick="show('hello')">👋 Привітання</button>
+            <button class="btn-blue" onclick="show('needs')">🔍 Виявлення потреб</button>
+            <button class="btn-blue" onclick="show('compliment')">✨ Комплімент</button>
+            <button class="btn-blue" onclick="show('about')">🏫 Про нашу школу</button>
+
+            <button class="btn-green" onclick="show('segment-self')">🟡 Для себе</button>
+            <button class="btn-green" onclick="show('segment-zero')">🟢 Для професії з 0</button>
+ <button class="btn-green" onclick="show('segment-pro')"> 🔵 For a profession with experience</button>
+
+ <button class="btn-blue" onclick="show('format')"> 📲 Формат навчання</button>
+
+            <button class="btn-yellow" onclick="show('price-self')">💰 Ціна (для себе)</button>
+            <button class="btn-yellow" onclick="show('price-zero')">💼 Ціна (для професії з 0)</button>
+ <button class="btn-yellow" onclick="show('price-pro')"> 📈 Price (for profession with experience)</button>
+
+            <button class="btn-blue" onclick="show('docs')">📄 Документи</button>
+            <button class="btn-blue" onclick="show('payment')">💳 Способи оплати</button>
+            <button class="btn-blue" onclick="show('installment')">💳 Оплата частинами</button>
+
+            <button class="btn-beige" onclick="show('objection-expensive')">❗ «Це дорого»</button>
+            <button class="btn-beige" onclick="show('objection-notime')">❗ «Не на часі»</button>
+            <button class="btn-beige" onclick="show('objection-think')">❗ «Подумаю»</button>
+
+            <button class="btn-blue" onclick="show('gift')">🎁 Подарунок</button>
+
+            <button onclick="show('cases-women')">👩 Кейси для жінок</button>
+ <button onclick="show('cases-men')"> 👨 Cases for men</button>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section id="hello" class="active">
+ <h2> 👋 Greetings</h2>
+
+ <p>Good afternoon, [name] 🙂 </p>
+
+            <p>My name is [your name], Expert School.
+                You left an application for training in the field of sexology. Right?</p>
+
+            <p>After customer reply:</p>
+
+            <p>[name], thank you for your interest in studying sexology.
+                Tell me, is it convenient to talk for a few minutes now?</p>
+
+            <p>I propose to do this:</p>
+
+            <ul>
+                <li>• I will ask a few clarifications</li>
+                <li>• I will select a program specifically for your goal</li>
+                <li>• will tell you the difference between programs, special prices and gifts for our students</li>
+            </ul>
+
+            <p>Is this format suitable?</p>
+
+ <p>Great, then let's 🤝 start </p>
+        </section>
+
+        <section id="needs">
+ <h2> 🔍 Виявлення потреб</h2>
+
+ <p> 🔎 Виявлення потреб</p>
+
+ <p> ✔️ Ask the customer 2 main questions + 1 additional:</p>
+
+            <p><strong>1.</strong> Please tell us if you have experience in the field of psychology or sexology?</p>
+
+            <p><strong>2.</strong> How exactly do you plan to use this knowledge?<br>
+                For example:</p>
+
+            <ul>
+                <li>• для себе</li>
+                <li>• to improve relationships</li>
+                <li>• or for customer service</li>
+            </ul>
+
+            <p><strong>3.</strong> What is especially important to you in your studies?<br>
+                (additional for closed client)</p>
+
+            <div class="hr"></div>
+
+ <p> 🔸 It is important to fix:</p>
+
+            <ul>
+                <li>• цілі</li>
+                <li>• motivation</li>
+                <li>• wait</li>
+                <li>• болі</li>
+            </ul>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('compliment')">Далі →</button>
+            </div>
+        </section>
+
+        <section id="compliment">
+ <h2> ✨ Комплімент</h2>
+
+ <p> 🎯 We make a compliment based on the client's response.</p>
+
+            <p><strong>Варіант 1</strong></p>
+
+            <p>Thanks for sharing. You are very clear about your goals — it immediately shows that you are a person who truly
+                wants a result.</p>
+
+            <div class="hr"></div>
+
+            <p><strong>Option 2 (for those who want to help people)</strong></p>
+
+            <p>It's great that you want to understand the topic of sexuality and help people.
+                This is a very important and at the same time delicate field, and not everyone dares to study it.</p>
+
+            <div class="hr"></div>
+
+            <p><strong>Option 3 (for beginners)</strong></p>
+
+            <p>It's very cool that you want to start from scratch.
+                Most good specialists in sexology started this way - with interest in the topic and desire
+                develop.</p>
+
+            <div class="hr"></div>
+
+            <p><strong>Option 4 (for experienced)</strong></p>
+
+            <p>You already have a good experience and it is felt.
+                With such knowledge, it will be much easier for you to deepen your expertise in sexology.</p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('about')">Далі →</button>
+            </div>
+        </section>
+
+        <section id="about">
+ <h2> 🏫 Про нашу школу</h2>
+
+            <p>For you to understand better, I will tell you briefly about us.</p>
+
+            <p>Ми — школа Expert.<br>
+                We have been working for 11 years, and during this time we have been chosen by more than 70,000 students.</p>
+
+            <p>We are the only ones in Ukraine who issue a three-level international certification with a Mini MBA.</p diploma>
+
+            <p>Our main focus is practice and real skills, even if a person starts from scratch.</p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('segment-self')">Далі →</button>
+            </div>
+        </section>
+
+        <section id="segment-self">
+ <h2> 🟡 Для себе</h2>
+
+            <p>Based on your goals, I recommend considering two programs that will work best for you.</p>
+
+            <p><strong>The first program ⭐️ Basic complex</strong> is the foundation of knowledge in sexology, which is required
+                each.</p>
+
+            <p>Here you will begin to understand the psychology of sexuality, intimate relationships between a man and a woman, the reasons
+                sexual difficulties in a couple and how to solve them.</p>
+
+            <p>This is one of the most valuable investments you can make—in yourself, your knowledge, and your relationships.</p>
+
+            <div class="hr"></div>
+
+ <p><strong>The second program is  Global Pro.</strong><br premium training ⭐️>
+                This is already an in-depth program in the field of sexology, in which you work with personal mentors and curators.
+            </p>
+
+            <p>Together with them, you will be able to understand the topic of sexuality more deeply, work out internal attitudes and
+                blocks that often interfere with both one's own relationships and work with people.</p>
+
+            <p>You get constant support:<br>
+                The curator monitors your progress, helps you analyze complex topics and corrects mistakes.</p>
+
+            <p>Agree, [name], the support of a curator and mentor is something that speeds up the result significantly, right?
+            </p>
+
+            <p>By the way, this is the favorite program of our students — about 70% choose it.</p>
+
+            <p>[name], please tell me what resonates more with you:
+                basic format, or a fully supported program?</p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('format')">Далі →</button>
+            </div>
+        </section>
+
+        <section id="segment-zero">
+ <h2> 🟢 For a profession with 0</h2>
+
+            <p>Based on your goals, I recommend considering two programs that will work best for you.</p>
+
+            <p><strong>Перша програма — Premium</strong></p>
+
+            <p>This is your start into the sexology profession through practice and support, without feeling like you're going through this path
+                independently.</p>
+
+            <p>You study not only theory, but immediately begin to understand how to work with people's requests in a topic
+                sexuality and relationships.</p>
+
+            <p>During training, you:</p>
+
+            <ul>
+                <li>• learn how to properly communicate with customers on sensitive topics</li>
+                <li>• understand the reasons for intimate relationship difficulties</li>
+                <li>• get your first consulting skills</li>
+            </ul>
+
+            <p>That is, this is a program that helps to confidently take the first steps in the profession of a sexologist.</p>
+
+            <div class="hr"></div>
+
+            <p><strong>Друга програма — Global Pro</strong></p>
+
+            <p>This is the fastest way to professional growth in the field of sexology.</p>
+
+            <p>Mentors and supervisors work next to you, and it is this format that is chosen by about 80% of our students.</p>
+
+            <p>During training, you:</p>
+
+            <ul>
+                <li>• analyze real cases from practice</li>
+                <li>• get feedback from experts</li>
+                <li>• learn how to properly work with various customer requests in the topic of sexuality and relationships</li>
+            </ul>
+
+            <p>You have the constant support of a curator who helps to analyze complex topics, explains everything in simple words
+                and helps you grow confidently and take the first steps in practice without fear.</p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('format')">Далі →</button>
+            </div>
+        </section>
+
+        <section id="segment-pro">
+ <h2> 🔵 For a profession with experience</h2>
+
+            <p>Based on your goals, I recommend considering two programs that will work best for you.</p>
+
+            <p><strong>Перша програма — Premium</strong><br>
+                This is a program for those who are already in the topic of psychology or working with people and want to deepen their knowledge in
+                in the field of sexology.</p>
+
+            <p>If you already have basic knowledge or practice, Premium will help you systematize your experience, close gaps
+                and move on confidently.</p>
+
+            <p>This app is right for you if you want:</p>
+
+            <ul>
+                <li>• structure what you already know about human psychology and sexuality</li>
+                <li>• have a deeper understanding of customers' intimate and emotional requests</li>
+                <li>• learn to work with the topics of intimacy, sexual difficulties and couple relationships</li>
+                <li>• get clear consultation algorithms instead of chaotic approaches</li>
+                <li>• strengthen your professional confidence in dealing with sensitive topics</li>
+            </ul>
+
+            <div class="hr"></div>
+
+            <p><strong>Друга програма — Global Pro Max</strong><br>
+                This is the next level for an experienced specialist in the field of sexology.</p>
+
+            <p>This is not just a study, but a full-fledged leap in professional development.</p>
+
+            <p>The program is designed for specialists who want to dive deeper into practice:</p>
+
+            <ul>
+                <li>• analyze real customer cases</li>
+                <li>• receive error correction on supervisions</li>
+                <li>• work with complex intimate and emotional requests</li>
+                <li>• strengthen your sexuality and relationship counseling skills</li>
+            </ul>
+
+            <p>Also in the program you will be helped:</p>
+
+            <ul>
+ <li> ✨ form and package an expert's personal brand</li>
+ <li> ✨ clearly position yourself as a sexologist</li>
+ <li> ✨ to develop and scale your practice</li>
+            </ul>
+
+            <p>And an annual subscription to Expert updates will allow you to stay up to date and access
+                new materials and programs.</p>
+
+            <p>This is a format in which you don't just learn — you hone your skills, improve your level and
+                scale practice.</p>
+
+            <p>That is why 70% of our students choose this particular program.</p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('format')">Далі →</button>
+            </div>
+        </section>
+
+        <section id="format">
+ <h2> 📲 Формат навчання</h2>
+
+            <p>And I also want to briefly tell you about our training format - this is what distinguishes us from others
+                schools.</p>
+
+ <p><strong> 🔥 Зручний формат навчання</strong></p>
+
+            <p>We are one of the few schools that has created a full-fledged mobile application that is free of charge
+                Set to:</p>
+
+            <ul>
+                <li>• телефон</li>
+                <li>• планшет</li>
+                <li>• комп'ютер</li>
+            </ul>
+
+            <p>In this app you will find:</p>
+
+            <ul>
+                <li>• video lectures</li>
+                <li>• methodological materials</li>
+                <li>• tests and exams</li>
+            </ul>
+
+            <p>The most convenient thing is that the videos can be watched even without electricity and the Internet, when they are already uploaded to
+                device.</p>
+
+            <p>This is very relevant now, and that is why many of our students note that this format is significantly
+                More convenient than standard online platforms.</p>
+
+            <p>And another important point is that you have access to training forever.</p>
+
+            <p>That is, you learn at your own pace, and even after a year or two, you will be able to return to the materials,
+                View lectures or repeat practice.</p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('price-self')">Далі →</button>
+            </div>
+        </section>
+        <section id="price-self" class="section">
+            <div style="font-family: Arial, sans-serif; line-height: 1.5;" >
+
+                <p>
+                    Let me quickly guide you on the cost and payment options to find the most convenient one for
+                    your format.
+                </p>
+
+                <!-- BASIC COMPLEX -->
+
+                <div class="program-block program-base"
+                    style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+                    <p>
+                        <strong>Let's start with the very first level — this is the BASIC complex</strong>, which consists of 4
+                        key courses in sexology.
+                    </p>
+
+                    <p>
+                        Here you will begin to understand the basics of sexuality, the psychology of intimate relationships and the interaction between
+                        partners.
+                    </p>
+
+                    <p>
+                        For each course, you receive certificates in Ukrainian and English.
+                    </p>
+
+                    <p>
+                        And now there is a special offer for you:
+                        <strong>!!️!! !️ !️ грн</strong> замість <strong>12 100 грн</strong>.
+                    </p>
+
+                    <p>
+                        Each course gives a simple and understandable explanation of the topic of sexuality without complicated terms, so already
+                        During their studies, many students begin to notice changes:
+                    </p>
+
+                    <ul>
+                        <li>in their reactions</li>
+                        <li>in a relationship with a partner</li>
+                        <li>in the sense of one's own sexuality and desires</li>
+                    </ul>
+
+                </div>
+
+                <!-- PREMIUM -->
+
+                <div class="program-block program-premium"
+                    style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+                    <p>
+                        <strong>The next Premium</strong> program is a more advanced level of training that
+                        It consists of <strong>8 courses</strong>.
+                    </p>
+
+                    <p>
+                        This includes the entire BASIC complex, as well as deeper areas of sexology and psychology
+                        relationships.
+                    </p>
+
+                    <p>In this program, you understand more deeply:</p>
+
+                    <ul>
+                        <li>in the topic of human sexuality</li>
+                        <li>in the psychology of intimate relationships</li>
+                        <li>in the causes of sexual difficulties in the couple</li>
+                        <li>in the themes of intimacy, desire, and harmony in relationships</li>
+                    </ul>
+
+                    <p>
+                        After completing your studies, you receive two documents:
+                    </p>
+
+                    <p>
+                        ✔️ диплом школи<br>
+                        ✔️ international diploma Mini MBA
+                    </p>
+
+                    <p>
+                        The promotional price now is <strong>!!️!!️! !️ UAH</strong> instead of <strong>24 500 UAH</strong>.
+                    </p>
+
+                    <p>
+                        This is the level where you do not just study sexology, but begin to understand intimate processes more deeply
+                        in relationships and put this knowledge into practice.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('price-zero')">Далі</button>
+            </div>
+
+        </section>
+        <section id="price-zero" class="section">
+            <div style="font-family: Arial, sans-serif; line-height: 1.5;" >
+
+                <p>
+                    Let me quickly guide you on the cost and payment options to find the most convenient one for
+                    your format.
+                </p>
+
+                <!-- PREMIUM -->
+
+                <div class="program-block program-premium"
+                    style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+                    <p>
+                        <strong>First Program — PREMIUM | Professional Start</strong>
+                    </p>
+
+                    <p>
+                        It consists of <strong>8 courses</strong>.
+                    </p>
+
+                    <p>
+                        This is the level at which a beginner gains a strong base in the field of sexology and relationship psychology.
+                    </p>
+
+                    <p>
+                        Everything is presented in simple words, without complicated terms, so it is easy to complete the training even from scratch.
+                    </p>
+
+                    <p><strong>Що дає Premium:</strong></p>
+
+                    <ul>
+                        <li>systemic understanding of human sexuality</li>
+                        <li>understanding the psychology of men and women in relationships</li>
+                        <li>working with the topics of intimacy and sexuality</li>
+                        <li>understanding the causes of sexual difficulties in a couple</li>
+                        <li>first skills in working with customer requests</li>
+                    </ul>
+
+                    <p>
+                        After training, you receive two documents:
+                    </p>
+
+                    <p>
+                        ✔️ диплом школи<br>
+                        ✔️ диплом Mini MBA
+                    </p>
+
+                    <p>
+                        Special Price:
+                        <strong>!!️!! !️ !️ грн</strong> замість <strong>31 800 грн</strong>
+                    </p>
+
+                </div>
+
+                <!-- GLOBAL PRO -->
+
+                <div class="program-block program-globalpro"
+                    style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+                    <p>
+                        <strong>Other program — GLOBAL PRO | Comprehensive professional training</strong>
+                    </p>
+
+                    <p>
+                        It consists of <strong>15 courses</strong>.
+                    </p>
+
+                    <p>
+                        This is the next level after Premium — the choice of most students.
+                    </p>
+
+                    <p>The program gives:</p>
+
+                    <ul>
+                        <li>deep understanding of the psychology of sexuality</li>
+                        <li>working with the themes of loss of desire</li>
+                        <li>conflicts in intimate life</li>
+                        <li>sex blocks</li>
+                        <li>working with clients' emotional states</li>
+                    </ul>
+
+                    <p>
+                        Special Price:
+                        <strong>!!️!! !️ !️ грн</strong> замість <strong>58 500 грн</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('price-pro')">Далі</button>
+            </div>
+
+        </section>
+        <section id="price-pro" class="section">
+            <div style="font-family: Arial, sans-serif; line-height: 1.5;" >
+
+                <p>
+                    Let me quickly guide you on the cost and payment options.
+                </p>
+
+                <!-- PREMIUM -->
+
+                <div class="program-block program-premium"
+                    style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+                    <p>
+                        <strong>Перша програма — PREMIUM</strong>
+                    </p>
+
+                    <p>
+                        It consists of <strong>8 courses</strong>.
+                    </p>
+
+                    <p>
+                        Premium is suitable for specialists who already work with people and want to deepen their knowledge in
+                        in the field of sexology.
+                    </p>
+
+                    <p>
+                        The program will help:
+                    </p>
+
+                    <ul>
+                        <li>structure and systematize existing knowledge</li>
+                        <li>deeper understanding of customers' intimate and emotional requests</li>
+                        <li>add new approaches to working with relationships</li>
+                    </ul>
+
+                    <p>
+                        After completion, he received a school diploma + Mini MBA.
+                    </p>
+
+                    <p>
+                        Special Price:
+                        <strong>!!️!! !️ !️ грн</strong> замість <strong>31 800 грн</strong>
+                    </p>
+
+                </div>
+
+                <!-- GLOBAL PRO MAX -->
+
+                <div class="program-block program-globalpromax"
+                    style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+                    <p>
+                        <strong>GLOBAL PRO MAX — Maximum Expertise</strong>
+                    </p>
+
+                    <p>
+                        consists of <strong>21 courses</strong>.
+                    </p>
+
+                    <p>
+                        which is chosen by 70% of our students
+                    </p>
+
+                    <p>
+                        For specialists, this is an opportunity:
+                    </p>
+
+                    <ul>
+                        <li>work with complex intimate requests</li>
+                        <li>work more deeply with pairs</li>
+                        <li>form your own consultation style</li>
+                        <li>expand sexologist tools</li>
+                    </ul>
+
+                    <p>
+                        Special Price:
+                        <strong>!!️!! !️ !️ грн</strong> замість <strong>70 500 грн</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('docs')">Далі</button>
+            </div>
+
+        </section>
+
+        <section id="docs">
+ <h2> 📄 Документи</h2>
+
+            <p>At the end of the training, you get a full-fledged folder of documents, not a single piece of paper.</p>
+
+ <p><strong>⃣ 1️Диплом міжнародного зразка ISO</strong><br>
+                With ISO quality marking, which meets European and international standards.</p>
+
+ <p><strong>⃣ 2️Certificate of advanced training from KNEU</strong></p>
+
+ <p><strong>⃣ 3️Диплом Mini MBA , HISTES, Czech University (произносится: Mini MBA, Хистэс, Чек
+                    Юнивёрсити)</strong><br>
+                Our pride. We have received international accreditation by HISTES, and therefore we issue an additional Mini MBA diploma,
+                which is recognized in more than 90 countries around the world.</p>
+
+            <p>That is, you get both convenience in learning and real international documents — not only for yourself, but also for
+                work in Ukraine or abroad.</p>
+
+            <div class="hr"></div>
+
+            <p><strong>Questions to the client:</strong> 👉 Which resonates more with you: just a basic format or an option where
+                Is there supervision and you are actually led to the result?</p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('payment')">Далі →</button>
+            </div>
+        </section>
+
+        <section id="payment">
+ <h2> 💳 Способи оплати</h2>
+
+ <p> 👉 Способі оплати</p>
+
+            <p>
+                This special offer is valid for 24 hours, so in order to fix all the conditions, I suggest you go to the selection
+                payment method.
+            </p>
+
+            <p>We have two comfortable options:</p>
+
+            <p>
+ <strong>⃣ 1️Full payment according to the details of the sole proprietorship</strong> — after payment, I immediately open access to
+                training.
+            </p>
+
+            <p>
+ <strong>⃣ 2️Payment in installments through the bank</strong> — no commission and overpayments, access to training also
+                opens immediately after the confirmation of the first payment.
+            </p>
+
+            <p>
+                <strong>Which payment format will be more convenient for you?</strong>
+            </p>
+
+            <div class="section-footer">
+                <button class="btn-next" onclick="show('cta-short')">Далі →</button>
+            </div>
+        </section>
+        <section id="installment">
+ <h2> 💳 Payment in installments is:</h2>
+
+            <p>
+                The name, I agree, is really very convenient, given that there are no commissions and overpayments.
+                Payment in installments is a service from the bank.
+            </p>
+
+            <p>
+                We cooperate with leading Ukrainian banks that provide this service:
+                <strong>ПриватБанк, monobank та ПУМБ.</strong>
+            </p>
+
+            <p><strong>Payment in installments works very simply:</strong></p>
+
+            <ul>
+ <li> 🔹 I will make a payment for you through PrivatBank, monobank or the Pump.</li service>
+ <li> 🔹 Your bank mobile application will receive a message/push request.</li>
+ <li> 🔹 You only need to confirm the transaction in the app.</li>
+ <li> 🔹 After payment, please send me a screenshot of the payment or a photo of the receipt — and I will immediately open it for you
+                    access to training.</li>
+            </ul>
+
+        </section>
+
+        <section id="objection-expensive">
+            <h2>❗️Working with negation: "It's expensive"</h2>
+
+            <p><strong>Менеджер:</strong><br>
+                I understand you, [Client's name]. Many people think this way at first, and this is completely normal.</p>
+
+ <p>But let's look at it from the other side 👇 of </p>
+
+ <p> 💼 The average cost of a sexologist consultation now ranges from 1200-2000 UAH, and a specialist can conduct
+                3-4 consultations per day.</p>
+
+            <ul>
+                <li>• That is, even with a minimum workload, the specialist's income can be UAH 70,000 – 100,000 per
+                    month.</li>
+            </ul>
+
+            <p><strong>Менеджер:</strong><br>
+                Do you think many people have the opportunity to work online, independently plan their schedule, and at the same time?
+                to earn such funds?</p>
+
+            <p><strong>Client:</strong> (client's response)</p>
+
+ <p>That is why training is not an expense, but an investment in the 📈 profession </p>
+
+            <p>Usually, specialists fully pay for training after a few months of work, and then it becomes stable
+                source of income.</p>
+
+            <p>And most importantly, you get the opportunity to help people improve relationships, quality of life, and intimacy
+an  area that is 🤝💛 in great demand today </p>
+        </section>
+        <section id="objection-notime">
+ <h2> ❗ «Не на часі»</h2>
+
+            <p><strong>Manager:</strong> I understand you. A lot of people say the same thing — we all like to procrastinate sometimes
+                😉 </p>
+
+            <p>
+                But when we wait for the "perfect moment", a happy tomorrow may never come.
+            </p>
+
+            <p>
+                [Client's name] you've been thinking about it for a long time, and your dreams won't change.
+            </p>
+
+            <p>
+                🌱 You are the main project of your life. And investing in yourself is not about "time", it is about the value of your
+                future.
+            </p>
+
+            <p>
+                Together with Expert, you can do what you love, earn money, help people and see your own
+                Growth 💛
+            </p>
+
+        </section>
+
+        <section id="objection-think">
+            <h2>❗️Working with negation: "I'll think"</h2>
+
+ <p>"Of course, it's okay 😊 to think </p>
+
+            <p>Please tell me how you like the content of programs, which complex responds more ?</p>
+
+            <p>Name, then I propose to do so, I will now send you all the information to make it easier for you to make a decision.
+            </p>
+
+            <p>(filling programs, the price, what documents you receive, the cases of our students they are very cool and we give them
+                we are proud)</p>
+
+            <p>And I will immediately fix the discount for you so as not to lose it. Where is it more convenient to fix Telegram or Viber?</p>
+
+            <p>Thank you for the communication, for your time. I am sure we will meet you at our training.</p>
+        </section>
+
+        <section id="cta-short">
+ <h2> ✅ Заклик до дії</h2>
+
+ <p>"Of course, it's okay 😊 to think </p>
+
+            <p>Please tell me how you like the content of programs, which complex responds more ?</p>
+
+            <p>
+                Name, then I propose to do so, I will now send you all the information to make it easier for you to decide.
+            </p>
+
+            <p>
+                (content of programs, price, what documents you receive, cases of our students they are very cool and we give them
+                we are proud)
+            </p>
+
+            <p>
+                And it is there that I will immediately fix a discount for you so as not to lose it. Where is it more convenient to fix Telegram or Viber?
+            </p>
+
+            <p>
+                Thank you for the communication, for your time. I am sure we will meet you at our training.
+            </p>
+
+        </section>
+
+        <section id="gift" class="section">
+
+ <h2> 🎁 Подарунок</h2>
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+                <p><strong>Менеджер:</strong></p>
+
+                <p>
+                    I really want to support you:
+                </p>
+
+                <p>
+                    ✨ I will give the best conditions for the cost
+                </p>
+
+                <p>
+                    🎁 A gift of your choice
+                </p>
+
+                <p><strong>Choose what works best for you:</strong></p>
+
+                <ul>
+ <li> 💗 Psychology Forum</li>
+                    <li>👩‍👧 Марафон про сексуальність</li>
+ <li> 🧘 Stop stress</li>
+ <li> 🔙 10 meditations</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <section id="cases-women" class="section">
+
+ <h2> ⭐ Cases for women (sexology)</h2>
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Denial:</strong><br>
+                    "I'm afraid I won't succeed, I don't know anything about sexology"</p>
+
+                <p><strong>1. Client objection</strong></p>
+
+                <p>
+                    [Name], I understand you very well. Starting something new is always a little scary, especially when it seems,
+                    that knowledge is not enough yet.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student Olya.
+                    She came completely from scratch, without psychological education and without experience working with people.
+                </p>
+
+                <p>
+                    She even wrote to the curator in the first week:
+                    "I think I don't understand anything and it's not for me."
+                </p>
+
+                <p>
+                    But she decided to just take small steps.
+                </p>
+
+                <p>
+                    And a few weeks later, she held her first practical consultation.
+                    After it, she wrote to us:
+                </p>
+
+                <p>
+                    "I didn't even think I could help a person figure out a relationship like this."
+                </p>
+
+                <p>
+                    Now she already has regular clients and an appointment for consultations.
+                </p>
+
+                <p>
+                    And she says that the biggest barrier was not knowledge, but the fear of starting.
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>That is why learning is built very gradually.</p>
+
+                <p>Крок за кроком:</p>
+
+                <ul>
+                    <li>first understanding of relationship psychology</li>
+                    <li>then the topic of sexuality</li>
+                    <li>then practical tools for working with clients</li>
+                </ul>
+
+                <p>
+                    And there is a curator and practice nearby to make you feel confident.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    [Name], if you have an interest in this topic, this is already a good sign.
+                </p>
+
+                <p>
+                    Let's take the first step.
+                    I can fix a place for you in the group.
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Denial:</strong><br>
+                    "I'm already 35+... Maybe it's too late to start"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    I understand you perfectly. At a certain age, it really seems that it is too late to start a new field.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student Iryna, she was 40 years old.
+                </p>
+
+                <p>
+                    She said:
+                    "Who will come to me for a consultation if there are junior specialists?"
+                </p>
+
+                <p>
+                    But after the training, an interesting thing happened.
+                </p>
+
+                <p>
+                    Her clients said:
+                    "You are easy to talk to, you understand our relationships, family, life."
+                </p>
+
+                <p>
+                    And it was life experience that became her main advantage.
+                </p>
+
+                <p>
+                    Now she has a stable practice and clients who come for recommendations.
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>
+                    In sexology, maturity and life experience are highly valued.
+                </p>
+
+                <ul>
+                    <li>understands the relationship</li>
+                    <li>does not condemn</li>
+                    <li>can talk delicately about intimate topics</li>
+                </ul>
+
+                <p>
+                    And often it is adult specialists who inspire more trust.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    [Name], maybe now is the right time to start.
+                </p>
+
+                <p>
+                    Let's fix a place for you so that you don't put it off for another year.
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Denial:</strong><br>
+                    "What if I don't find customers?" </p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    This is a very understandable fear. When you change professions, you want to be sure that people will come.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student Maryna.
+                </p>
+
+                <p>
+                    She said bluntly:
+                    "I'm afraid that no one will need me."
+                </p>
+
+                <p>
+                    After her studies, she began to conduct practical consultations for acquaintances.
+                </p>
+
+                <p>
+                    I received the first reviews and posted them on social networks.
+                </p>
+
+                <p>
+                    And just a few days later, the first person wrote to her:
+                    "I saw your feedback and want to sign up."
+                </p>
+
+                <p>
+                    This is how the first customers began to appear.
+                </p>
+
+                <p>
+                    She now has a full appointment for a few weeks in advance.
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>We teach not only theory.</p>
+
+                <ul>
+                    <li>understanding how to start the practice</li>
+                    <li>how to position yourself as a sexologist</li>
+                    <li>how to find your first customers</li>
+                </ul>
+
+                <p>
+                    That is, it is a complete path from learning to practice.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    [Name], the demand for specialists in the topic of relationships and sexuality is very high now.
+                </p>
+
+                <p>
+                    Let's secure a place for you in the program.
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Denial:</strong><br>
+                    "I don't have time / I'm a mother on maternity leave"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    I understand you. When there are a lot of things to do and responsibilities, finding time to study seems difficult.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student, Maria, a mother of two children.
+                </p>
+
+                <p>
+                    She thought that she would not be able to combine her studies.
+                </p>
+
+                <p>
+                    But she just set aside 20-30 minutes a day when the children were sleeping.
+                </p>
+
+                <p>
+                    So step by step she went through her lessons.
+                </p>
+
+                <p>
+                    A few months later, she was already conducting her first online consultations.
+                </p>
+
+                <p>
+                    And now he says:
+                </p>
+
+                <p>
+                    "I began to live not only for my family, but also for myself."
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <ul>
+                    <li>watch lessons at a convenient time</li>
+                    <li>learn at your own pace</li>
+                    <li>combine with work or family</li>
+                </ul>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    [Name], if you start now, you can feel the first results in a few months.
+                </p>
+
+                <p>
+                    Let me book a place for you.
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Denial:</strong><br>
+                    "Online learning doesn't work"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    I understand your doubts.
+                    Many people think the same way at first.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student Anna.
+                </p>
+
+                <p>
+                    She said:
+                </p>
+
+                <p>
+                    "I can't imagine how you can learn such a profession online."
+                </p>
+
+                <p>
+                    But after the first practical classes, she wrote:
+                </p>
+
+                <p>
+                    "I didn't think online could be so deep and trusting."
+                </p>
+
+                <p>
+                    Now it works completely online, has clients from different cities and countries.
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>
+                    Online consultations are the main format of sexologists' work today.
+                </p>
+
+                <p>
+                    It is easier for people to talk about intimate topics remotely, so the demand is very high.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    [Name], if the freedom to work from anywhere is important to you, this profession is ideal.
+                </p>
+
+                <p>
+                    Let's fix a place for you.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="cases-men" class="section">
+
+ <h2> ⭐ Cases for men (sexology)</h2>
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Чоловік — Denial:</strong><br>
+                    "It's too expensive"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    I understand you. When you see the amount, the first reaction is to think that it is a big expense.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student, Andriy.
+                    He said almost the same thing:
+                </p>
+
+                <p>
+                    "I don't know if it's going to pay off."
+                </p>
+
+                <p>
+                    But he decided to try.
+                </p>
+
+                <p>
+                    A few months after his studies, he began to conduct his first consultations as a specialist in
+                    relationships and intimate issues.
+                </p>
+
+                <p>
+                    Already in the first month of practice, he returned a significant part of the cost of training.
+                </p>
+
+                <p>
+                    And six months later he wrote to us:
+                </p>
+
+                <p>
+                    "It was one of the best investments in myself."
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>
+                    Training in the field of sexology is not an expense, but a tool that can generate income for years.
+                </p>
+
+                <p>
+                    Many of our students begin to pay for their studies during practice.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    If you see this as an opportunity for yourself, I can fix a place for you and arrange a convenient
+                    payment.
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Чоловік — Denial:</strong><br>
+                    "I'm afraid to invest money and not get the result"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    This is a completely normal fear. No one wants to take risks in vain.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    Our student Serhiy came with the same idea.
+                </p>
+
+                <p>
+                    He said:
+                </p>
+
+                <p>
+                    "What if it doesn't work out? What if there will be no customers?"
+                </p>
+
+                <p>
+                    He began his studies, conducted several practical consultations, received the first feedback.
+                </p>
+
+                <p>
+                    And quite quickly found its first paying customers.
+                </p>
+
+                <p>
+                    After that, he said a phrase that we often mention:
+                </p>
+
+                <p>
+                    "The worst thing was to take the first step."
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>We guide students from study to practice.</p>
+
+                <ul>
+                    <li>знання</li>
+                    <li>практика</li>
+                    <li>vidguki</li>
+                    <li>first clients</li>
+                </ul>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    So let's do this: you take the first step, and we help you go all the way.
+                </p>
+
+                <p>
+                    Can I arrange a place for you?
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Чоловік — Denial:</strong><br>
+                    "Now is not the best time to invest"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    Now many people are cautious about money - this is normal.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student named Mykola, an entrepreneur.
+                </p>
+
+                <p>
+                    He said:
+                </p>
+
+                <p>
+                    "Now is not the best time to study."
+                </p>
+
+                <p>
+                    But he realized that he needed knowledge about relationships and the psychology of sexuality not only as a
+                    profession, but also for working with people.
+                </p>
+
+                <p>
+                    After his studies, he began to conduct consultations online.
+                </p>
+
+                <p>
+                    Over time, it became an additional stable income.
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>
+                    The right time is not when everything is perfect.
+                </p>
+
+                <p>
+                    The right time is when it becomes possible to change direction to a more stable one.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    If this area resonates with you, let's fix a place in the group.
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Чоловік — Denial:</strong><br>
+                    "I'm not sure that sexology is a lucrative profession for a man"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    I understand your doubts. Such a stereotype really exists.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    Our graduate Eugene said:
+                </p>
+
+                <p>
+                    "I don't know if there is a place for a man in this field."
+                </p>
+
+                <p>
+                    But after training, he realized one thing: there are much fewer male specialists in sexology.
+                </p>
+
+                <p>
+                    And many clients, especially men, want to talk to their husband.
+                </p>
+
+                <p>
+                    He now works with men, couples, and entrepreneurs.
+                </p>
+
+                <p>
+                    And he often says:
+                </p>
+
+                <p>
+                    "I didn't expect the demand to be so great."
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>
+                    A male sexologist is a real competitive advantage.
+                </p>
+
+                <p>
+                    Many clients are looking for a male view of relationships and intimate issues.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    If you want to take a strong position in this market, let's start now.
+                </p>
+
+            </div>
+
+
+            <div class="program-block"
+                style="margin-bottom:24px; padding:16px; border:1px solid #e5e5e5; border-radius:10px;" >
+
+ <p><strong> ⭐ Military - negation:</strong><br>
+                    "After the service, it is difficult to start something new"</p>
+
+                <p><strong>1. Denial</strong></p>
+
+                <p>
+                    I understand you. After the service, it is really not easy to start a new stage of life.
+                </p>
+
+                <p><strong>2. Emotional Story</strong></p>
+
+                <p>
+                    We had a student, Vitaliy, a military man.
+                </p>
+
+                <p>
+                    Upon his return, he said:
+                </p>
+
+                <p>
+                    "I don't know where to find myself in civilian life."
+                </p>
+
+                <p>
+                    Studying has become not only a profession for him, but also a way to rethink his experience.
+                </p>
+
+                <p>
+                    Gradually, he began to conduct consultations for his brothers, and then for other people.
+                </p>
+
+                <p>
+                    Today he works online and says:
+                </p>
+
+                <p>
+                    "It became my new life."
+                </p>
+
+                <p><strong>3. Підсилення</strong></p>
+
+                <p>
+                    Your experience is a depth that cannot be obtained from books.
+                </p>
+
+                <p>
+                    In this area, it can be a great support for other people.
+                </p>
+
+                <p><strong>4. Закриття</strong></p>
+
+                <p>
+                    If this path resonates with you, I can fix a place for you in the group.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function show(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            const el = document.getElementById(id);
+            if (el) el.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleChip(el) {
+            el.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>
+
